@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KcELECTRA 기반 커뮤니티 분석 캡스톤 프로젝트 · 이상준 Portfolio</title>
+  <link rel="icon" href="../assets/img/profile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav-link" href="../index.html">Projects</a>
+      <a class="nav-link" href="../about.html">About</a>
+      <a class="btn" href="mailto:lsjmc0224@gmail.com">Contact</a>
+    </nav>
+  </div>
+
+  <main class="page">
+    <div class="container">
+      <header class="detail-head">
+        <h1 class="reveal">KcELECTRA 기반 커뮤니티 분석 캡스톤 프로젝트</h1>
+        <div class="meta-row reveal">
+          <div class="meta-item"><span class="label">Year</span><span class="value">2025.03 ~ 2025.06</span></div>
+          <div class="meta-item"><span class="label">Role</span><span class="value">FE/BE 개발 · NLP 모듈 적용</span></div>
+          <a class="pill" href="https://github.com/lsjmc0224/2025-1-DSCD-Deepseekers-3" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="pill" href="https://youtu.be/XcTPIbSz6eI" target="_blank" rel="noopener">Watch Demo</a>
+        </div>
+      </header>
+
+      <section class="block reveal">
+        <h3>SNATCH · 유튜브 커뮤니티 기반 리뷰 분석 대시보드</h3>
+        <p>2025-1학기 데이터사이언스연계전공 3팀 Deepseekers의 캡스톤 프로젝트입니다. YouTube, 인스티즈, TikTok 등 소셜·커뮤니티·동영상 플랫폼에서 데이터를 수집하고, KcELECTRA 기반 NLP 파이프라인으로 분석해 대시보드로 제공합니다.</p>
+        <p>프론트엔드와 백엔드 개발, NLP 모듈 적용을 맡았습니다.</p>
+      </section>
+
+      <section class="block reveal">
+        <h3>Demonstration Video</h3>
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/XcTPIbSz6eI" title="SNATCH 시연동영상" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </section>
+
+      <section class="block reveal">
+        <h3>NLP Pipeline</h3>
+        <p>팀의 NLP 파이프라인은 편의점 디저트 리뷰 데이터를 대상으로 <strong>전처리 → 문장 분리 → 감성 분류 → 키워드 멀티레이블 분류</strong>를 순서대로 실행하는 end-to-end 구조이며, 학습된 KcELECTRA 체크포인트는 Hugging Face Hub에 공개되어 있습니다.</p>
+        <p>이 모델들을 백엔드의 <strong>분석 클래스와 배치 분석기</strong>로 연결해, 수집된 데이터가 자동으로 분석되도록 적용했습니다.</p>
+      </section>
+
+      <section class="block reveal">
+        <h3>Backend &amp; Database</h3>
+        <p>백엔드는 데이터 수집, 저장, 분석, 결과 제공까지의 전 과정을 담당합니다. TikTok·인스티즈·YouTube 크롤러와 API, 데이터베이스 모델을 구현했습니다. 데이터베이스는 키워드와 플랫폼별 원본 데이터, 수집 이력을 다루는 <strong>수집 파트</strong>와 감성·속성 기준, 분석 로그, 콘텐츠별 분석 결과를 다루는 <strong>분석 파트</strong>로 나뉩니다.</p>
+        <div class="gallery">
+          <figure class="figure">
+            <a href="https://raw.githubusercontent.com/lsjmc0224/2025-1-DSCD-Deepseekers-3/main/BE/asset/collection_ERD.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/lsjmc0224/2025-1-DSCD-Deepseekers-3/main/BE/asset/collection_ERD.png" alt="수집 파트 ERD" loading="lazy"></a>
+            <figcaption>수집 파트 ERD</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="https://raw.githubusercontent.com/lsjmc0224/2025-1-DSCD-Deepseekers-3/main/BE/asset/analysis_ERD.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/lsjmc0224/2025-1-DSCD-Deepseekers-3/main/BE/asset/analysis_ERD.png" alt="분석 파트 ERD" loading="lazy"></a>
+            <figcaption>분석 파트 ERD</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block reveal">
+        <h3>Tech Stack</h3>
+        <p>Python · KcELECTRA (Hugging Face Transformers) · React · TypeScript · Vite · Tailwind CSS · Docker</p>
+      </section>
+
+      <footer class="footer">
+        <p>© 이상준 - 2026</p>
+        <nav aria-label="하단 메뉴">
+          <a href="../index.html">Projects</a>
+          <a href="../about.html">About</a>
+        </nav>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

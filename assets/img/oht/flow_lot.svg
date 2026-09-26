@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 934" role="img" aria-labelledby="title desc">
+<title id="title">Lot · 투입부터 완료까지</title>
+<desc id="desc">SOMOS-2 동작 흐름도. 오른쪽의 조건 미충족 경로는 기다렸다가 재검사한다.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#168b83"/></marker></defs>
+<style>svg{background:#f7fbfa;font-family:Pretendard,Malgun Gothic,Arial,sans-serif}.title{font-size:21px;font-weight:800;fill:#143842}.step{font-size:16px;font-weight:750;fill:#143842;text-anchor:middle}.detail{font-size:12px;fill:#55727a;text-anchor:middle}.branch{font-size:11px;font-weight:700;fill:#9c5b2c;text-anchor:middle}.node{fill:#fff;stroke:#72b8ad;stroke-width:2}.decision{fill:#e2f5f0;stroke:#168b83;stroke-width:2}.wait{fill:#fff3e8;stroke:#e2aa78;stroke-width:1.5}.line{fill:none;stroke:#168b83;stroke-width:2;marker-end:url(#arrow)}.loop{fill:none;stroke:#b17d4c;stroke-width:1.5;stroke-dasharray:4 4;marker-end:url(#arrow)}</style>
+<text x="32" y="35" class="title">Lot · 투입부터 완료까지</text>
+<rect class="node" x="120" y="45" width="480" height="84" rx="14"/>
+<text x="360" y="81" class="step">정해진 시각에 lot 투입</text>
+<text x="360" y="105" class="detail">난수 설정에 따라 입구 배정</text>
+<path class="line" d="M360 130 V158"/>
+<polygon class="decision" points="360,162 600,203 360,244 120,203"/>
+<text x="360" y="197" class="step">입구에 대기 공간?</text>
+<text x="360" y="221" class="detail">입구별 20 lot 수용</text>
+<path class="line" d="M360 246 V274"/>
+<path class="line" d="M601 203 H633"/>
+<rect class="wait" x="640" y="170" width="205" height="66" rx="12"/>
+<text x="742" y="198" class="branch">아니오: 해당 입구 밖에서 대기</text>
+<text x="742" y="218" class="branch">재검사 후 진행</text>
+<path class="loop" d="M742 237 V260 H610 V215"/>
+<rect class="node" x="120" y="277" width="480" height="84" rx="14"/>
+<text x="360" y="313" class="step">입구에서 다음 lot 선택</text>
+<text x="360" y="337" class="detail">납기와 목적지 공간을 확인</text>
+<path class="line" d="M360 362 V390"/>
+<rect class="node" x="120" y="393" width="480" height="84" rx="14"/>
+<text x="360" y="429" class="step">OHT 운송 · 설비 입력</text>
+<text x="360" y="453" class="detail">인계 준비 → 운송 → 설비 입고</text>
+<path class="line" d="M360 478 V506"/>
+<rect class="node" x="120" y="509" width="480" height="84" rx="14"/>
+<text x="360" y="545" class="step">LOAD · 가공 · 꺼내기</text>
+<text x="360" y="569" class="detail">공정표의 작업 수행</text>
+<path class="line" d="M360 594 V622"/>
+<polygon class="decision" points="360,626 600,667 360,708 120,667"/>
+<text x="360" y="661" class="step">재작업 발생?</text>
+<text x="360" y="685" class="detail">공정에 설정된 확률로 결정</text>
+<path class="line" d="M360 710 V738"/>
+<path class="line" d="M601 667 H633"/>
+<rect class="wait" x="640" y="634" width="205" height="66" rx="12"/>
+<text x="742" y="662" class="branch">예: 지정된 공정으로</text>
+<text x="742" y="682" class="branch">다시 운송</text>
+<path class="loop" d="M845 667 H863 V435 H602"/>
+<rect class="node" x="120" y="741" width="480" height="84" rx="14"/>
+<text x="360" y="777" class="step">다음 공정 또는 출구로 운송</text>
+<text x="360" y="801" class="detail">출구에 도착하면 lot 완료</text>
+</svg>

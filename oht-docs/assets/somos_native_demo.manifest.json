@@ -1,0 +1,103 @@
+{
+  "scope": "Actual native salabim frames from SOMOS 100-machine / 30-lot / 8-OHT demonstration; not SMT2020+SMAT2022 full-factory READY visualization",
+  "study": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446",
+  "config": "docs/simulator/examples/native_demo_config.json",
+  "config_sha256": "025d07b5df2845a9ffcb3a713df04962c15c5e888d3fd4b3777d6e84117ffc6e",
+  "recorder_sha256": "ee20cc099bbef8ba236408b131df03c70d53309142ba6833378e4f6b244c7e97",
+  "frame_times_sim_seconds": [
+    1,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    340,
+    380,
+    420,
+    460,
+    500,
+    540,
+    580
+  ],
+  "frames": [
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0001.png",
+      "sha256": "c3dd6154025be404de5ea183ae6d0f5c85ee60e6385725eb7a3a5be81976cacb"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0030.png",
+      "sha256": "389942173d845ba0310c27a7b0fbc03f754ae8973a2bfc01b79764550a7d1ee5"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0060.png",
+      "sha256": "0eb8d138d69b23f9a6e247afa72e5182473d8fad23f310e415522309b67928d9"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0090.png",
+      "sha256": "b5147654fcf0dc969ce7df0c4f5ac7dbfc28d6a936d4028ada71ae2a023f3d23"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0120.png",
+      "sha256": "24c19ee798be8cd6395c2ac41dcd854d88a45393348eacee59d5a33bfaa32a7a"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0150.png",
+      "sha256": "a97bee65cdab3ef7632b2b81df4eaff6c73426981c3f04953bafb32535b91684"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0180.png",
+      "sha256": "6f6282597f8cdd35219814ba304d65aaf50ed3f0aba3281efddfcfed4e7a5ed5"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0210.png",
+      "sha256": "a592096f2871c6b73b92986c02fb2794565e91e2797e85a546114631b6da46ff"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0240.png",
+      "sha256": "77cec998b5328ed0cb567769edad2526a91cfa9c2d3f3b9dbae7fbf4e31f6b20"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0270.png",
+      "sha256": "e2a6f71b8e618ca78bf324e65c16fcdf769324d40ab37cb9bb1ad70e972e634e"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0300.png",
+      "sha256": "5cc2ca28b59f4d92a99ec95873612a77af2a0522fc2e133c334c5fa011ebb08d"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0340.png",
+      "sha256": "39cee053d0c60c57c174f46b6e93e133df22d9ac52288d5aef7794ed87edc7ef"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0380.png",
+      "sha256": "67babdfe0604e0ae7506a26dc21f0555b7fa02175b1ebd372b6a67aa6cad9d02"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0420.png",
+      "sha256": "473b75647b321fabf081ffb73ed26ed5871f06dfef88e7eca9f78aa7ca3a898d"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0460.png",
+      "sha256": "c103c3fd45a2ee2ca87a2b66e138a9626346a811a8a306ff85f49b7aa768b428"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0500.png",
+      "sha256": "d05bf5970f64c6f861dab1d13c4744d2224e9be1d5722c9a44c56e31506205d7"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0540.png",
+      "sha256": "ae92478d8b134786df67b2b8c97a9f68d4830d7982c69a5db2be6dcfc8beb728"
+    },
+    {
+      "path": "SOMOS_SIMULATOR/experiments/results/documentation_native_capture_20260925_214446/frames/native_t0580.png",
+      "sha256": "50c366d930e01abc422f8d4ab89e465ccb49e59d4e41062a4b9a0400de37ada6"
+    }
+  ],
+  "gif": "docs/simulator/assets/somos_native_demo.gif",
+  "gif_sha256": "57ec3e05f77d64dd39b9df93c1d71a5abf5c83e36d8076d7f77ea8296790395e"
+}

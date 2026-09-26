@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scenario_id": "documentation_native_100machine_30lot",
+  "scope": "SOMOS native animation documentation demo; not full factory or policy evidence",
+  "lot_ids": ["L00001", "L00006", "L00007", "L00008", "L00011", "L00012", "L00013", "L00020", "L00022", "L00027", "L00102", "L00121", "L00130", "L00140", "L00142", "L00152", "L00168", "L00186", "L00188", "L00194", "L00213", "L00217", "L00218", "L00227", "L00228", "L00232", "L00268", "L00272", "L00282", "L00287"],
+  "operations_per_lot": 4,
+  "seed": 101,
+  "intervention_time": 1,
+  "horizon": 1200,
+  "target_machine": "M2",
+  "vehicles": 8,
+  "service_seconds": 25.0,
+  "machine_breakdowns": false,
+  "dispatch_mode": "HUNGARIAN",
+  "strict_plan_order": false,
+  "recovery": false,
+  "coverage": false,
+  "predispatch": 0.0,
+  "observation_interval": 10,
+  "regime": "documentation_demo",
+  "measurement_horizon": 600,
+  "animation_speed": 80
+}

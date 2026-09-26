@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>심층강화학습 기반 다중 열병합발전 스케줄링 · 이상준 Portfolio</title>
+  <link rel="icon" href="../assets/img/profile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav-link" href="../index.html">Projects</a>
+      <a class="nav-link" href="../about.html">About</a>
+      <a class="btn" href="mailto:lsjmc0224@gmail.com">Contact</a>
+    </nav>
+  </div>
+
+  <main class="page">
+    <div class="container">
+      <header class="detail-head">
+        <h1 class="reveal">심층강화학습 기반 다중 열병합발전 스케줄링</h1>
+        <div class="meta-row reveal">
+          <div class="meta-item"><span class="label">Year</span><span class="value">2026</span></div>
+          <div class="meta-item"><span class="label">Role</span><span class="value">First Author</span></div>
+          <a class="pill" href="https://doi.org/10.3390/en19081849" target="_blank" rel="noopener">View Paper</a>
+          <a class="pill" href="../assets/docs/chp-drl-presentation.pdf" target="_blank" rel="noopener">발표자료 PDF</a>
+        </div>
+      </header>
+
+      <section class="block reveal">
+        <h3>A Deep Reinforcement Learning Approach for Multi-Unit Combined Heat and Power Scheduling with Preventive Maintenance Under Demand Uncertainty</h3>
+        <p><strong>Lee, S.</strong>, Kwon, I., Park, I.-B., &amp; Kim, K. (2026). <em>Energies</em>, 19(8), 1849. https://doi.org/10.3390/en19081849</p>
+      </section>
+
+      <section class="block reveal">
+        <h3>Problem</h3>
+        <p>다중 유닛 열병합발전(MUCHP) 플랜트를 운영하려면 수요 불확실성과 점진적인 설비 노후화 속에서 유닛 기동·정지(Unit Commitment)와 서로 연동된 열·전력 출력 배분(Dispatch)을 결정해야 합니다.</p>
+        <p>기존 Unit Commitment 문제는 수요 충족, 비용 최소화, 설비 수명 보호라는 세 목표를 동시에 달성하지 못하고 단기적인 효율성에 치중해 장기적인 설비 고장을 초래할 수 있습니다. 이 연구는 기동·정지, 출력 배분, 예방정비(PM)를 함께 최적화하는 강화학습 접근법을 제안합니다.</p>
+      </section>
+
+      <section class="block reveal">
+        <h3>Method</h3>
+        <ul>
+          <li><strong>PPO 기반 정책</strong> — 계산 부담을 오프라인 학습으로 옮겨, 운영 중에는 준실시간으로 의사결정을 내립니다.</li>
+          <li><strong>1단계: DRL Agent</strong> — 매 시간 유닛별로 정지(OFF)·가동(ON)·예방정비(PM) 중 하나를 선택하고, action masking으로 물리적 제약을 보장합니다.</li>
+          <li><strong>2단계: 비례 휴리스틱 분배</strong> — 가동 중인 모든 유닛에 최소 발전량을 먼저 배정한 뒤, 남은 수요를 각 유닛의 잔여 가용 용량에 비례해 분배합니다. 특정 발전기에만 급격한 과부하(ramping stress)가 걸리는 것을 막습니다.</li>
+        </ul>
+      </section>
+
+      <section class="block reveal">
+        <h3>Experiments &amp; Results</h3>
+        <p>국내 지역난방 플랜트의 운영 데이터를 바탕으로 한 시간 단위 5개 유닛 CHP 시스템 모델에서 1년 전체 시뮬레이션으로 평가했습니다. 수요 예측 노이즈, 그리고 유닛 수 축소·확장과 동종·이종 구성 같은 구조 변화에 대한 강건성도 함께 검증했습니다.</p>
+        <p>평가한 시나리오 전반에서 세 가지 휴리스틱 기준선 대비 <strong>총 운영비용을 4.69~8.35% 절감</strong>했습니다. 또한 변동성이 큰 계절에는 선제적 기동으로 공급 부족을 줄였고, 생산 부하를 고르게 분산해 설비 상태를 보존했습니다.</p>
+      </section>
+
+      <section class="block reveal">
+        <h3>Presentation Slides</h3>
+        <p>연구 발표자료 중 일부입니다. 슬라이드를 누르면 크게 볼 수 있습니다.</p>
+        <div class="gallery">
+          <a href="../assets/img/chp/slide-03.jpg" target="_blank" rel="noopener"><img src="../assets/img/chp/slide-03.jpg" alt="문제 정의: 다중 유닛 CHP 시스템" loading="lazy"></a>
+          <a href="../assets/img/chp/slide-04.jpg" target="_blank" rel="noopener"><img src="../assets/img/chp/slide-04.jpg" alt="문제 정의: MUCHP 운영의 딜레마" loading="lazy"></a>
+          <a href="../assets/img/chp/slide-05.jpg" target="_blank" rel="noopener"><img src="../assets/img/chp/slide-05.jpg" alt="연구 목표 및 기여" loading="lazy"></a>
+          <a href="../assets/img/chp/slide-06.jpg" target="_blank" rel="noopener"><img src="../assets/img/chp/slide-06.jpg" alt="선행 연구: 기존 운영 스케줄링 방법론 비교" loading="lazy"></a>
+          <a href="../assets/img/chp/slide-07.jpg" target="_blank" rel="noopener"><img src="../assets/img/chp/slide-07.jpg" alt="제안 프레임워크: MDP 상태 공간 정의" loading="lazy"></a>
+          <a href="../assets/img/chp/slide-09.jpg" target="_blank" rel="noopener"><img src="../assets/img/chp/slide-09.jpg" alt="제안 프레임워크: 계층적 의사결정 구조 1단계" loading="lazy"></a>
+          <a href="../assets/img/chp/slide-10.jpg" target="_blank" rel="noopener"><img src="../assets/img/chp/slide-10.jpg" alt="제안 프레임워크: 계층적 의사결정 구조 2단계" loading="lazy"></a>
+          <a href="../assets/img/chp/slide-12.jpg" target="_blank" rel="noopener"><img src="../assets/img/chp/slide-12.jpg" alt="실험 개요 및 설정" loading="lazy"></a>
+          <a href="../assets/img/chp/slide-16.jpg" target="_blank" rel="noopener"><img src="../assets/img/chp/slide-16.jpg" alt="실험 결과: 시스템 구성 변화에 대한 범용성과 확장성" loading="lazy"></a>
+          <a href="../assets/img/chp/slide-19.jpg" target="_blank" rel="noopener"><img src="../assets/img/chp/slide-19.jpg" alt="결론 및 제언: 한계점" loading="lazy"></a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>© 이상준 - 2026</p>
+        <nav aria-label="하단 메뉴">
+          <a href="../index.html">Projects</a>
+          <a href="../about.html">About</a>
+        </nav>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

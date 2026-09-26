@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python API · SOMOS-2</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><a class="brand" href="index.html"><span class="mark">S</span><span>SOMOS-2 <small>DOCUMENTATION</small></span></a><span class="badge">Python · 이산사건 시뮬레이션</span></header>
+<div class="shell"><aside class="sidebar"><div class="side-title">문서 목차</div><nav><a class="navlink" href="index.html">시작하기</a>
+<a class="navlink" href="07-user-guide.html">설치와 실행</a>
+<a class="navlink" href="03-assumptions.html">설정</a>
+<a class="navlink" href="02-environment.html">구성 요소</a>
+<a class="navlink" href="01-provenance.html">주요 기능</a>
+<a class="navlink" href="04-scenarios.html">동작 흐름</a>
+<a class="navlink" href="06-reproduction.html" aria-current="page">Python API</a>
+<a class="navlink" href="05-validation.html">결과 읽기</a></nav>
+<div class="side-note">반도체 공정 · OHT 운송</div></aside>
+<main><div class="eyebrow">SOMOS-2 / Python API</div><article><h1 id="python-api">Python API</h1>
+<p>주요 모듈은 <code>SOMOS_SIMULATOR/research/smt2020/</code>에 있습니다. 다음 예제는 <code>E:/OHT/SOMOS_SIMULATOR</code>에서 실행합니다.</p>
+<h2 id="_1">공장 생성과 실행</h2>
+<pre><code class="language-python">from research.smt2020.full_factory import build
+
+plant = build(horizon=600, oht_count=20)
+plant.advance(100)
+state = plant.observe()
+print(state[&quot;time&quot;], len(state[&quot;lots&quot;]))
+
+plant.advance(600)
+result = plant.result()
+print(result[&quot;summary&quot;])
+</code></pre>
+<h3 id="buildhorizon-oht_count-seedsnone-inputsnone"><code>build(horizon, oht_count, seeds=None, *, inputs=None)</code></h3>
+<p>설비, lot, OHT와 사건 시계를 만들고 <code>PlantSession</code>을 반환합니다.</p>
+<table>
+<thead>
+<tr>
+<th>인자</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>horizon</code></td>
+<td>종료 시각. 초 단위, 양의 100초 배수</td>
+</tr>
+<tr>
+<td><code>oht_count</code></td>
+<td>OHT 수</td>
+</tr>
+<tr>
+<td><code>seeds</code></td>
+<td>이름별 난수 설정 딕셔너리. 생략 시 기본값</td>
+</tr>
+<tr>
+<td><code>inputs</code></td>
+<td><code>FactoryInputs</code> 객체. 생략 시 기본 입력 파일 사용</td>
+</tr>
+</tbody>
+</table>
+<p>독립 실행은 각각 별도 프로세스에서 생성합니다.</p>
+<h2 id="plantsession"><code>PlantSession</code></h2>
+<table>
+<thead>
+<tr>
+<th>메서드</th>
+<th>동작 / 반환값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>advance(until)</code></td>
+<td>지정한 시각까지 진행하고 상태를 동기화합니다. <code>None</code> 반환</td>
+</tr>
+<tr>
+<td><code>observe()</code></td>
+<td>현재 상태의 독립된 딕셔너리 사본을 반환합니다.</td>
+</tr>
+<tr>
+<td><code>open_epoch()</code></td>
+<td>현재 관측과 변경용 토큰을 반환합니다: <code>epoch</code>, <code>observation</code></td>
+</tr>
+<tr>
+<td><code>apply(epoch, **action)</code></td>
+<td>토큰에 연결된 상태에 작업 변경을 적용하고 적용 기록을 반환합니다.</td>
+</tr>
+<tr>
+<td><code>result()</code></td>
+<td>종료 시각에 도달한 뒤 전체 결과의 사본을 반환합니다.</td>
+</tr>
+</tbody>
+</table>
+<p><code>advance()</code>는 현재 시각부터 <code>horizon</code>까지의 시간을 받습니다. <code>observe()</code>에서 lot, 설비, 차량, 대기열 상태를 읽습니다. lot의 <code>mutable</code>은 변경 가능 여부, <code>freeze_reason</code>은 고정된 이유입니다.</p>
+<h2 id="_2">작업 순서 변경</h2>
+<pre><code class="language-python">from research.smt2020.queue_executor import QueueExecutor
+
+# plant.advance(100)으로 진행한 상태에서 호출
+executor = QueueExecutor(plant.driver.production.model, &quot;EDD&quot;)
+epoch = plant.open_epoch()
+action = executor(epoch[&quot;observation&quot;])
+applied = plant.apply(epoch[&quot;epoch&quot;], **action)
+</code></pre>
+<h3 id="queueexecutormodel-rule-groupsnone-k2"><code>QueueExecutor(model, rule, *, groups=None, k=2)</code></h3>
+<p>관측한 대기열에 지정한 순서 규칙을 적용합니다. <code>groups</code>로 설비군 범위를 지정할 수 있으며, <code>k</code>는 ATC 계산에 사용하는 양수 계수입니다.</p>
+<ul>
+<li><code>executor(snapshot)</code> → <code>apply()</code>에 전달할 변경 딕셔너리.</li>
+<li><code>executor.plan(snapshot)</code> → 계산한 점수와 변경 내용을 포함한 딕셔너리. 변경 내용은 <code>action</code> 키에 있습니다.</li>
+</ul>
+<h3 id="apply"><code>apply()</code>의 변경 항목</h3>
+<table>
+<thead>
+<tr>
+<th>인자</th>
+<th>기능</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>queue_orders</code></td>
+<td>설비의 현재 대기열 순서 지정</td>
+</tr>
+<tr>
+<td><code>destination_orders</code></td>
+<td>작업별 목적 설비 선택 순서 지정</td>
+</tr>
+<tr>
+<td><code>machine_group_orders</code></td>
+<td>설비군의 목적 설비 우선순위 지정</td>
+</tr>
+<tr>
+<td><code>operation_priorities</code></td>
+<td>작업별 우선순위 지정</td>
+</tr>
+<tr>
+<td><code>start_targets</code></td>
+<td>작업별 가장 이른 착수 시각 지정</td>
+</tr>
+</tbody>
+</table>
+<p>인자를 생략하면 현재 계획을 유지합니다. 토큰은 성공한 변경에 한 번 사용하며, 상태가 바뀌면 새 토큰을 발급받습니다. 대기열 순서를 지정할 때는 해당 대기열의 모든 작업을 중복 없이 포함합니다. 잘못된 변경은 적용 전에 거부됩니다.</p>
+<h2 id="_3">사용자 입력</h2>
+<pre><code class="language-python">from pathlib import Path
+import json
+from research.smt2020.factory_inputs import FactoryInputs
+from research.smt2020.full_factory import build
+
+root = Path.cwd().parent  # E:/OHT/SOMOS_SIMULATOR에서 실행
+spec = root / &quot;docs/simulator/examples/factory_inputs.example.json&quot;
+paths = json.loads(spec.read_text(encoding=&quot;utf-8&quot;))
+inputs = FactoryInputs.capture({name: root / path for name, path in paths.items()})
+plant = build(horizon=600, oht_count=20, inputs=inputs)
+</code></pre>
+<p><code>capture(paths)</code>는 파일 경로와 체크섬을 고정합니다. <code>load()</code>는 파일을 읽고 파싱한 딕셔너리를 반환합니다. <code>manifest()</code>는 경로와 체크섬 정보를 반환합니다.</p>
+<h2 id="_4">결과 지표 계산</h2>
+<pre><code class="language-python">from research.smt2020.evaluation import evaluate_lots
+from research.smt2020.transport_evaluation import evaluate_transport
+
+lot_metrics = evaluate_lots(result, window_start=0)
+transport_metrics = evaluate_transport(result, window_start=0)
+</code></pre>
+<p><code>window_start</code>는 집계를 시작할 시각입니다. 입력은 <code>plant.result()</code>의 전체 결과이며 반환값은 지표 딕셔너리입니다.</p></article>
+<footer><span>SOMOS-2 사용 설명서</span><a href="../06-reproduction.md">Markdown 원본</a></footer></main>
+<aside class="search"><label for="searchbox">문서 검색</label><input id="searchbox" type="search" placeholder="용어, 수치, 시나리오..." autocomplete="off"><div id="results" aria-live="polite"></div>
+<div class="help"><strong>빠른 이동</strong><p><a href="07-user-guide.html">첫 실행</a> · <a href="03-assumptions.html">설정 변경</a> · <a href="06-reproduction.html">함수 목록</a></p></div></aside></div>
+<script id="searchdata" type="application/json">[{"title": "시작하기", "url": "index.html", "text": "  SOMOS-2\n\n  반도체 공정과 OHT 운송을 함께 실행하는 시뮬레이터입니다.  \n\nSOMOS-2는 lot가 공장에 들어와 설비에서 가공되고, OHT를 타고 다음 설비로 이동한 뒤 출고되는 과정을 계산합니다. 설비의 처리 시간과 대기 공간, 차량 이동, 고장과 정비를 함께 반영합니다.\n\n   무엇을 할 수 있나요?\n\n-   생산 흐름 실행   — 제품별 공정 순서, 일반 가공, 배치 가공, 연속 가공, 재작업.\n-   운송 실행   — OHT 배차, 경로 탐색, 이동, 적재와 하역.\n-   대기 공간 관리   — 설비 입출력 대기열, 입구 대기열, 보관소의 용량과 예약.\n-   실행 중 제어   — 현재 상태 조회, 대기 작업 순서와 목적 설비 우선순위 변경.\n-   결과 저장   — 완료 lot, 처리 시간, 운송 시간, 대기 상태와 사건 기록.\n\n   처음 사용한다면\n\n1. [설치와 실행](07-user-guide.md)의 명령으로 짧은 시뮬레이션을 실행합니다.\n2. [설정](03-assumptions.md)에서 실행 시간, OHT 수, 난수를 바꿉니다.\n3. [결과 읽기](05-validation.md)에서 출력 파일을 확인합니다.\n\nPython에서 직접 연결하려면 [API](06-reproduction.md)를 참고하세요.\n\n   기본 제공 환경\n\n  구성   값  \n --- --- \n  생산 설비   1,068대, 105개 설비군  \n  초기 lot   2,697개  \n  입구 / 출구 / 보관소   4곳 / 4곳 / 40곳  \n  OHT 수   실행 시 지정  \n  생산 데이터   SMT2020 dataset 4  \n  공간 데이터   SMAT2022 레일·설비 배치  \n\n시뮬레이션 시간의 기본 단위는   초  입니다. 현재 실행 명령은 화면 없이 계산하고 JSON 파일을 저장합니다.\n"}, {"title": "설치와 실행", "url": "07-user-guide.html", "text": "  설치와 실행\n\n   실행 환경\n\n현재 워크스페이스는 Windows와 Python 3.11 환경을 사용합니다. Python 실행 파일은  E:/OHT/SOMOS_SIMULATOR/.venv/Scripts/python.exe 입니다.\n\n새 환경에서는  SOMOS_SIMULATOR/requirements.txt 로 의존성을 설치합니다.\n\n   powershell\nSet-Location E:/OHT/SOMOS_SIMULATOR\npy -3.11 -m venv .venv\n& .venv/Scripts/python.exe -m pip install -r requirements.txt\n   \n\n공장 입력 파일은 [설정](03-assumptions.md)의 6개 항목을 준비합니다. 현재 워크스페이스에는 기본 입력이 연결돼 있습니다.\n\n   첫 실행\n\nPowerShell에서 다음 명령을 실행합니다. OHT 20대로 600초의 공장 동작을 계산합니다.\n\n   powershell\nSet-Location E:/OHT\n$python = 'E:/OHT/SOMOS_SIMULATOR/.venv/Scripts/python.exe'\n$runner = 'SOMOS_SIMULATOR/experiments/scripts/run_smt2020_validation.py'\n$out = 'SOMOS_SIMULATOR/experiments/results/run_' + (Get-Date -Format yyyyMMdd_HHmmss)\n\n& $python -B $runner  \n  --construction factory --profile full --mode whole  \n  --horizon 600 --oht-count 20  \n  --static-eta-cache --indexed-reservations  \n  --traffic-diagnostics --output $out\n   \n\n실행이 끝나면  $out 의  audit.json 과  lot_metrics.json 을 확인합니다. 오류가 발생하면  failure.json 에 원인이 저장됩니다.\n\n   자주 바꾸는 설정\n\n-   1시간 계산  :  --horizon 3600 \n-   24시간 계산  :  --horizon 86400 \n-   OHT 30대 사용  :  --oht-count 30 \n-   난수 파일 사용  :  --seeds-json docs/simulator/examples/seeds_oht43.json \n-   입력 파일 지정  :  --factory-inputs-json docs/simulator/examples/factory_inputs.example.json \n\n실행 시간은 시뮬레이션 안의 초를 뜻합니다. 결과 폴더는 실행할 때마다 새 이름을 사용합니다.\n\n   실행 오류\n\n  상황   확인할 내용  \n --- --- \n  출력 폴더가 이미 존재함    --output 을 새 경로로 지정합니다.  \n  입력 파일을 찾을 수 없음   입력 묶음의 상대경로와 실제 파일 위치를 확인합니다.  \n  시간 설정 오류    horizon 을 양의 100초 배수로 지정합니다.  \n  초기 lot를 수용할 수 없음   초기 상태와 입력·보관소 용량을 확인합니다.  \n  난수 설정 오류   키 이름, 정수 범위,  initialization=1 을 확인합니다.  \n\n[전체 설정 보기](03-assumptions.md) · [Python에서 사용하기](06-reproduction.md)\n"}, {"title": "설정", "url": "03-assumptions.html", "text": "  설정과 커스터마이징\n\n실행 명령의 옵션으로 실행 시간, 차량 수, 난수를 바꿀 수 있습니다. 생산 데이터와 공간을 바꿀 때는 입력 파일 묶음을 지정합니다.\n\n   실행 옵션\n\n  옵션   값 / 사용법  \n --- --- \n   --construction factory    공장 모델을 선택합니다.  \n   --profile full    전체 공정 실행을 선택합니다.  \n   --mode whole    지정한 종료 시각까지 한 번에 실행합니다.  \n   --horizon 600    종료 시각. 양수이며 100초의 배수입니다.  \n   --oht-count 20    생성할 OHT 수. 1~500 범위이며 입력의 차량 수 이하입니다.  \n   --output 경로    새 결과 폴더를 지정합니다.  \n   --seeds-json 경로    난수 설정 JSON을 읽습니다.  \n   --factory-inputs-json 경로    사용자 입력 파일 묶음을 읽습니다.  \n   --static-eta-cache    정적인 이동 시간 계산을 재사용합니다.  \n   --indexed-reservations    공간 예약 조회를 가속합니다.  \n   --traffic-diagnostics    종료 시점의 교통 상태를 저장합니다.  \n\nOHT 30대, 3,600초 실행은 시작 명령에서  --oht-count 30 --horizon 3600 으로 바꾸면 됩니다.\n\n   난수 설정\n\n[ seeds_oht43.json ](examples/seeds_oht43.json)을 지정하면 OHT의 난수만 바뀝니다. 생략한 항목은 기본값을 사용합니다.\n\n   json\n{\"oht\": 43}\n   \n\n  항목   기본값   용도  \n --- ---: --- \n   oht    42   차량 동작  \n   entry    42   입구 배정  \n   availability    42   고장·정비  \n   duration    43   처리 시간 추출  \n   initialization    1   초기 lot 이력 구성  \n   sampling    2   공정 수행 여부  \n   rework    3   재작업 여부  \n\n값은 0 이상, 2³² 미만의 정수입니다. 제공된 초기 상태 파일은  initialization=1 을 사용합니다.\n\n   생산·공간 입력 변경\n\n[ factory_inputs.example.json ](examples/factory_inputs.example.json)을 복사하고 원하는 파일 경로를 지정합니다. 모든 경로는  E:/OHT  기준 상대경로입니다.\n\n  키   파일 내용  \n --- --- \n   graph    레일, 포트, 설비 위치와 차량 배치  \n   snapshot    시작 시점의 lot 위치와 보관 상태  \n   model    제품, 공정 순서, 설비군  \n   auxiliary    준비 작업, 고장·정비 등의 부속 데이터  \n   lots    초기 lot와 신규 투입 정보  \n   capacities    설비 입력·출력 대기열 용량  \n\n명령에  --factory-inputs-json 사용자파일.json 을 추가합니다. 경로는 워크스페이스 안에 있어야 하며 6개 키를 모두 지정합니다.\n\n  대기열 용량 변경:   용량 파일을 복사한 뒤  4 → groups → 설비군 → input_lots / output_lots 를 수정하고, 입력 묶음의  capacities 를 복사본 경로로 바꿉니다. 초기 lot가 들어갈 공간과 배치에 필요한 공간을 확보해야 합니다.\n\n  lot 수 변경:    lots 의 신규 투입 정보와  snapshot 의 초기 lot 상태를 수정합니다. lot 수만 지정하는 CLI 옵션은 없습니다. 제품·공정·설비 참조와 위치 정보를 함께 맞춥니다.\n\n   작업 순서 규칙\n\n --mode fixed_executor --executor EDD 처럼 지정하면 100초 간격으로 입력 대기열 순서를 계산합니다.\n\n  규칙   우선 처리 기준  \n --- --- \n   EDD    빠른 납기  \n   SPT    짧은 현재 공정 처리 시간  \n   ATC_LOCAL    납기 여유와 현재 공정 처리 시간을 결합한 점수  \n   CR_EXPECTED_ROUTE    납기까지 남은 시간을 예상 잔여 공정 시간으로 나눈 값  \n"}, {"title": "구성 요소", "url": "02-environment.html", "text": "  구성 요소\n\n  이름   의미  \n --- --- \n    Lot     함께 이동하고 처리되는 wafer 묶음. 제품, 공정 순서, 납기, 현재 위치를 가집니다.  \n    설비     lot를 가공하는 장비. 설비군에 따라 처리할 수 있는 공정이 정해집니다.  \n    설비군     같은 공정을 수행할 수 있는 설비의 집합입니다.  \n    OHT     천장 레일을 따라 lot 하나를 운반하는 차량입니다.  \n    포트     OHT가 lot를 싣거나 내리는 접점입니다.  \n    보관소     다음 설비로 이동하기 전 lot를 보관하는 공간입니다. 코드에서는  stocker 로 표시합니다.  \n    입구·출구     신규 lot가 들어오고 완료 lot가 나가는 지점입니다.  \n\n   대기 공간\n\n각 설비에는 용량이 정해진 입력 대기열과 출력 대기열이 있습니다. 입력 자리는 lot의 적재가 시작될 때 비워집니다. 출력 자리는 가공 시작 전에 예약하고, OHT가 lot를 가져갈 때 비워집니다.\n\n기본 연결에서는 설비당 물리 포트 하나를 사용합니다. 설비 내부 대기열은 포트와 별도로 관리됩니다.\n\n입구는 각각 20 lot를 수용합니다. lot는 난수 설정에 따라 한 입구에 배정되며, 같은 입구 안에서 납기와 목적지 공간을 보고 다음 lot를 선택합니다. 입구의 인계 준비 시간은 20초입니다.\n\n   lot의 위치\n\n 입구 밖 → 입구 → OHT → 설비 입력 → 가공 → 설비 출력 → OHT → 다음 설비 또는 출구 \n\n이동 중간에 보관소를 거칠 수 있습니다. 각 lot는 한 시점에 하나의 위치에 속합니다. 최종 출구에 배송되면 완료로 집계합니다.\n\n   공정 사이 시간 제한\n\nCQT는 한 공정이 끝난 뒤 지정된 다음 공정을 시작할 때까지의 시간 제한입니다. 프로그램은 경과 시간과 초과 여부를 결과에 기록합니다.\n"}, {"title": "주요 기능", "url": "01-provenance.html", "text": "  주요 기능\n\n   공정 실행\n\n제품의 공정표에 따라 lot를 처리합니다. 각 공정에는 사용할 설비군, 처리 시간, 가공 조건이 연결됩니다.\n\n  기능   동작  \n --- --- \n  일반 가공   lot를 적재하고 가공한 뒤 꺼냅니다.  \n  배치 가공   같은 조건의 lot를 모아 최소·최대 wafer 수에 맞춰 함께 처리합니다.  \n  연속 가공   설비 내부의 처리 단계를 따라 wafer를 순차적으로 처리합니다.  \n  준비 작업   작업 종류가 바뀌면 필요한 설비 설정과 준비 시간을 적용합니다.  \n  전속 설비   지정된 공정에서 특정 설비를 다시 사용하도록 제한합니다.  \n  공정 생략·재작업   공정 데이터의 확률에 따라 다음 작업 또는 재방문 작업을 결정합니다.  \n  고장·정기 정비   설비의 가용 상태와 처리 가능 시점을 갱신합니다.  \n\n   물류와 대기열\n\nOHT가 설비, 입구, 출구, 보관소 사이에서 lot를 운반합니다. 배차기는 공개된 운송 요청의 비용을 비교해 차량을 배정합니다. 경로는 방향성 레일에서 탐색하며, 이동 중 차량 간 간격과 통제 구역을 반영합니다.\n\n운송을 시작하기 전에 목적지 공간을 예약합니다. 설비 입력에 자리가 없으면 보관소를 찾고, 이동할 공간이 없으면 현재 위치에서 기다립니다.\n\n   실행 중 제어\n\n현재 lot·설비·OHT·대기열 상태를 조회할 수 있습니다. 아직 착수하지 않은 작업에 대해 처리 순서, 목적 설비 우선순위, 작업 우선순위, 가장 이른 착수 시각을 지정할 수 있습니다. 가공 중이거나 운송이 확정된 작업은 고정됩니다.\n\n[Python API 보기](06-reproduction.md)\n"}, {"title": "동작 흐름", "url": "04-scenarios.html", "text": "  동작 흐름\n\n   설비\n\n설비는 도착한 lot의 공정 조건과 공간을 확인하고 가공합니다. 가공이 끝난 lot는 출력에서 OHT를 기다립니다.\n\n![설비 동작 흐름](assets/flow_machine.svg)\n\n   OHT\n\n차량은 운송 요청을 배정받아 출발지로 이동하고 lot를 싣습니다. 목적지에 내린 뒤 다음 요청을 기다립니다.\n\n![OHT 동작 흐름](assets/flow_oht.svg)\n\n   Lot\n\nlot는 입구에서 출발해 공정표의 작업을 수행합니다. 각 작업 사이에는 OHT 운송이 연결됩니다. 마지막 작업을 마치고 출구에 도착하면 완료됩니다.\n\n![lot 동작 흐름](assets/flow_lot.svg)\n"}, {"title": "Python API", "url": "06-reproduction.html", "text": "  Python API\n\n주요 모듈은  SOMOS_SIMULATOR/research/smt2020/ 에 있습니다. 다음 예제는  E:/OHT/SOMOS_SIMULATOR 에서 실행합니다.\n\n   공장 생성과 실행\n\n   python\nfrom research.smt2020.full_factory import build\n\nplant = build(horizon=600, oht_count=20)\nplant.advance(100)\nstate = plant.observe()\nprint(state[\"time\"], len(state[\"lots\"]))\n\nplant.advance(600)\nresult = plant.result()\nprint(result[\"summary\"])\n   \n\n     build(horizon, oht_count, seeds=None,  , inputs=None) \n\n설비, lot, OHT와 사건 시계를 만들고  PlantSession 을 반환합니다.\n\n  인자   설명  \n --- --- \n   horizon    종료 시각. 초 단위, 양의 100초 배수  \n   oht_count    OHT 수  \n   seeds    이름별 난수 설정 딕셔너리. 생략 시 기본값  \n   inputs     FactoryInputs  객체. 생략 시 기본 입력 파일 사용  \n\n독립 실행은 각각 별도 프로세스에서 생성합니다.\n\n    PlantSession \n\n  메서드   동작 / 반환값  \n --- --- \n   advance(until)    지정한 시각까지 진행하고 상태를 동기화합니다.  None  반환  \n   observe()    현재 상태의 독립된 딕셔너리 사본을 반환합니다.  \n   open_epoch()    현재 관측과 변경용 토큰을 반환합니다:  epoch ,  observation   \n   apply(epoch,   action)    토큰에 연결된 상태에 작업 변경을 적용하고 적용 기록을 반환합니다.  \n   result()    종료 시각에 도달한 뒤 전체 결과의 사본을 반환합니다.  \n\n advance() 는 현재 시각부터  horizon 까지의 시간을 받습니다.  observe() 에서 lot, 설비, 차량, 대기열 상태를 읽습니다. lot의  mutable 은 변경 가능 여부,  freeze_reason 은 고정된 이유입니다.\n\n   작업 순서 변경\n\n   python\nfrom research.smt2020.queue_executor import QueueExecutor\n\n  plant.advance(100)으로 진행한 상태에서 호출\nexecutor = QueueExecutor(plant.driver.production.model, \"EDD\")\nepoch = plant.open_epoch()\naction = executor(epoch[\"observation\"])\napplied = plant.apply(epoch[\"epoch\"],   action)\n   \n\n     QueueExecutor(model, rule,  , groups=None, k=2) \n\n관측한 대기열에 지정한 순서 규칙을 적용합니다.  groups 로 설비군 범위를 지정할 수 있으며,  k 는 ATC 계산에 사용하는 양수 계수입니다.\n\n-  executor(snapshot)  →  apply() 에 전달할 변경 딕셔너리.\n-  executor.plan(snapshot)  → 계산한 점수와 변경 내용을 포함한 딕셔너리. 변경 내용은  action  키에 있습니다.\n\n     apply() 의 변경 항목\n\n  인자   기능  \n --- --- \n   queue_orders    설비의 현재 대기열 순서 지정  \n   destination_orders    작업별 목적 설비 선택 순서 지정  \n   machine_group_orders    설비군의 목적 설비 우선순위 지정  \n   operation_priorities    작업별 우선순위 지정  \n   start_targets    작업별 가장 이른 착수 시각 지정  \n\n인자를 생략하면 현재 계획을 유지합니다. 토큰은 성공한 변경에 한 번 사용하며, 상태가 바뀌면 새 토큰을 발급받습니다. 대기열 순서를 지정할 때는 해당 대기열의 모든 작업을 중복 없이 포함합니다. 잘못된 변경은 적용 전에 거부됩니다.\n\n   사용자 입력\n\n   python\nfrom pathlib import Path\nimport json\nfrom research.smt2020.factory_inputs import FactoryInputs\nfrom research.smt2020.full_factory import build\n\nroot = Path.cwd().parent    E:/OHT/SOMOS_SIMULATOR에서 실행\nspec = root / \"docs/simulator/examples/factory_inputs.example.json\"\npaths = json.loads(spec.read_text(encoding=\"utf-8\"))\ninputs = FactoryInputs.capture({name: root / path for name, path in paths.items()})\nplant = build(horizon=600, oht_count=20, inputs=inputs)\n   \n\n capture(paths) 는 파일 경로와 체크섬을 고정합니다.  load() 는 파일을 읽고 파싱한 딕셔너리를 반환합니다.  manifest() 는 경로와 체크섬 정보를 반환합니다.\n\n   결과 지표 계산\n\n   python\nfrom research.smt2020.evaluation import evaluate_lots\nfrom research.smt2020.transport_evaluation import evaluate_transport\n\nlot_metrics = evaluate_lots(result, window_start=0)\ntransport_metrics = evaluate_transport(result, window_start=0)\n   \n\n window_start 는 집계를 시작할 시각입니다. 입력은  plant.result() 의 전체 결과이며 반환값은 지표 딕셔너리입니다.\n"}, {"title": "결과 읽기", "url": "05-validation.html", "text": "  결과 읽기\n\n실행이 끝나면  --output 으로 지정한 폴더에 JSON 파일이 저장됩니다.\n\n   먼저 볼 파일\n\n  파일   내용  \n --- --- \n   audit.json    실행 성공 여부, 입력 변경 여부, 계산에 걸린 시간, 결과 요약  \n   lot_metrics.json    완료 lot, 처리 시간과 미완료 lot 지표  \n   transport_metrics.json    운송·대기 시간 지표  \n   start_manifest.json    실행 옵션, 난수, 입력 파일, Python·패키지 버전  \n   failure.json    오류 또는 중단 시의 원인과 실행 시간  \n\n   상세 기록\n\n  파일   내용  \n --- --- \n   result.json    공정, 운송, 설비 상태, lot 위치와 사건 이력  \n   decisions.json    실행 중 적용한 작업 변경  \n   executor_plans.json    작업 순서 규칙이 계산한 결과  \n   change_metrics.json    작업 변경량과 결정 시간  \n   traffic_snapshot.json     --traffic-diagnostics  사용 시의 종료 교통 상태  \n   factory_inputs.json    실제 사용한 입력 파일과 체크섬  \n   snapshot/    실행에 사용한 소스와 입력 사본  \n\n   수치 해석\n\n-   완료 lot  : 최종 출구에 배송된 lot 수입니다.\n-   공정 완료 수  : 설비에서 완료한 작업 수입니다. 하나의 lot가 여러 작업을 수행합니다.\n-   운송 완료 수  : 목적지에 배송된 운송 건수입니다.\n-   미완료 lot  : 종료 시각에 공정 또는 운송이 남은 lot입니다.\n-   CQT 초과  : 공정 사이의 지정 시간 제한을 넘긴 기록입니다.\n\n초기 lot는 가공 도중의 상태에서 시작할 수 있습니다. 초기 lot와 새로 투입한 lot의 처리 시간은 구분해서 읽습니다.\n\n result.json 은 장기 실행에서 커질 수 있습니다. 요약 파일부터 확인하세요.\n"}]</script><script src="site.js"></script></body></html>

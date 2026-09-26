@@ -1,0 +1,8 @@
+{
+  "graph": "SOMOS_SIMULATOR/experiments/results/smat_spatial_20260922_170128/bezier_graph.json",
+  "snapshot": "SOMOS_SIMULATOR/experiments/results/initial_queue_extension_20260922_175350/capacity200_service20.json",
+  "model": "SOMOS_SIMULATOR/experiments/results/logistics_b_20260922_152113/dataset_4/projected_model.json",
+  "auxiliary": "SOMOS_SIMULATOR/experiments/results/smt2020_import_20260921_132641/dataset_4/auxiliary_tables.json",
+  "lots": "SOMOS_SIMULATOR/experiments/results/smt2020_import_20260921_132641/dataset_4/lots.jsonl",
+  "capacities": "docs/research/finite_queue_design_20260922_132354/proposed_capacities.json"
+}
