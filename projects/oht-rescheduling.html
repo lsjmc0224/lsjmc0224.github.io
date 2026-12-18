@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>강화학습 기반 OHT 병목 FAB 리스케줄링 연구 · 이상준 Portfolio</title>
+  <title>OHT 이송시간이 불확실한 반도체 팹의 로트 선배정 강화학습 | 이상준 Portfolio</title>
+  <meta name="description" content="OHT 이송시간이 불확실한 반도체 팹의 로트 선배정을 위한 그래프 기반 다중 에이전트 강화학습, 석사 학위논문 연구">
   <link rel="icon" href="../assets/img/profile.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,66 +24,99 @@
   <main class="page">
     <div class="container">
       <header class="detail-head">
-        <h1 class="reveal">강화학습 기반 OHT 병목 FAB 리스케줄링 연구</h1>
+        <h1 class="reveal">OHT 이송시간이 불확실한 반도체 팹의 로트 선배정 강화학습</h1>
+        <p class="lede reveal">Graph-Based Multi-Agent Reinforcement Learning for Lot Preassignment in Semiconductor Fabs with Uncertain OHT Transport Times</p>
         <div class="meta-row reveal">
-          <div class="meta-item"><span class="label">Year</span><span class="value">2026.07 ~</span></div>
-          <div class="meta-item"><span class="label">Type</span><span class="value">Research</span></div>
-          <a class="pill" href="../oht-docs/site/index.html" target="_blank" rel="noopener">SOMOS-2 문서 보기</a>
+          <div class="meta-item"><span class="label">Year</span><span class="value">2026.07 ~ 2026.12</span></div>
+          <div class="meta-item"><span class="label">Type</span><span class="value">석사 학위논문 연구</span></div>
+          <div class="meta-item"><span class="label">Method</span><span class="value">그래프 기반 다중 에이전트 강화학습</span></div>
         </div>
       </header>
 
       <section class="block reveal">
         <h3>Overview</h3>
-        <p>반도체 FAB에서 OHT(Overhead Hoist Transport) 운송 상태 때문에 기존 생산계획의 실행 효율이 떨어질 때, 생산 측 일정을 동적으로 수정하는 문제를 연구하고 있습니다.</p>
-        <p>연구 대상은 OHT 자체의 배차·경로 최적화가 아닙니다. 현재 생산·OHT 상태와 가까운 미래의 공간적 운송 부하를 활용해, 생산성·납기·물류 효율을 개선하면서도 리스케줄링 계산 비용과 잦은 일정 변경(schedule nervousness)을 억제하는 부분 동적 리스케줄링 정책을 만드는 것이 목표입니다.</p>
-      </section>
-
-      <section class="block reveal">
-        <h3>Research Questions</h3>
-        <ul>
-          <li><strong>When</strong> — 현재 계획을 유지할지, 리스케줄링할지 결정합니다.</li>
-          <li><strong>Where</strong> — 대상 bay·zone·설비군 또는 rolling horizon을 선택합니다.</li>
-          <li><strong>How</strong> — 국소 우선순위 조정, 작업 순서 변경, 대체 설비 재할당 등 수정 방법을 선택합니다.</li>
+        <ul class="bullets">
+          <li>재진입 공정과 OHT 이송시간 변동이 있는 반도체 팹의 로트 선배정 방법 제안</li>
+          <li>OHT 관제 규칙을 바꾸지 않는 조건에서 이송 요청 시점과 목적 설비를 함께 결정</li>
+          <li>제안 모델: OHT Graph-based Selection and Timing Network, OHT-GSTNet</li>
         </ul>
-        <p>강화학습은 이 세 결정을 위한 후보 방법으로 두고, 배포 가능한 강한 비(非)강화학습 리스케줄링 기준선과 같은 조건에서 비교합니다.</p>
       </section>
 
       <section class="block reveal">
-        <h3>Simulation Environment</h3>
-        <p>SOMOS-2는 lot가 공장에 들어와 설비에서 가공되고, OHT를 타고 다음 설비로 이동한 뒤 출고되는 과정을 계산하는 이산사건 시뮬레이터입니다. 설비의 처리 시간과 대기 공간, 차량 이동, 고장과 정비를 함께 반영합니다.</p>
-        <p>기본 환경은 SMT2020 dataset 4 생산 데이터와 SMAT2022 레일·설비 배치를 사용하며, 생산 설비 1,068대(105개 설비군), 초기 lot 2,697개, 입구·출구 각 4곳과 보관소 40곳으로 구성됩니다.</p>
-        <figure class="figure dark native">
-          <img src="../assets/img/oht/somos-demo.gif" alt="SOMOS 데모 실행 화면. 레일 위를 OHT가 이동하며 설비 사이에서 lot를 운반한다." loading="lazy">
-          <figcaption>SOMOS 데모 실행 화면 (설비 100대 · lot 30개 · OHT 8대 구성). full-factory 환경을 시각화한 화면은 아닙니다.</figcaption>
+        <h3>Problem</h3>
+        <ul class="bullets">
+          <li><strong>이송 요청 시점 에이전트 TA</strong>: 가공 시작 시점에 이송 요청 진행률 선택, 0%부터 100%까지 11개 후보</li>
+          <li><strong>설비 할당 에이전트 MA</strong>: 요청 진행률 도달 시점에 팹 상태를 다시 관측해 다음 공정의 목적 설비 선택</li>
+        </ul>
+        <figure class="figure bordered">
+          <img src="../assets/img/oht/thesis-problem.jpg" alt="로트별 이송 요청 시점과 다음 공정 목적 설비 선택 문제. 선호출한 로트의 가공, 공차 접근, 적재 이송 이력" loading="lazy">
         </figure>
       </section>
 
       <section class="block reveal">
-        <h3>Operating Flow</h3>
-        <p>시뮬레이터의 동작을 lot, 설비, OHT 관점으로 나눠 정리한 흐름도입니다. 조건이 충족되지 않으면 기다렸다가 재검사한 뒤 진행합니다.</p>
-        <div class="gallery three">
-          <a href="../assets/img/oht/flow_lot.svg" target="_blank" rel="noopener"><img src="../assets/img/oht/flow_lot.svg" alt="Lot 흐름도: 투입부터 완료까지" loading="lazy"></a>
-          <a href="../assets/img/oht/flow_machine.svg" target="_blank" rel="noopener"><img src="../assets/img/oht/flow_machine.svg" alt="설비 흐름도: 입고부터 반출까지" loading="lazy"></a>
-          <a href="../assets/img/oht/flow_oht.svg" target="_blank" rel="noopener"><img src="../assets/img/oht/flow_oht.svg" alt="OHT 흐름도: 운송 요청 처리" loading="lazy"></a>
+        <h3>Method</h3>
+        <ul class="bullets">
+          <li>로트, 설비, OHT의 대기 및 이송 관계를 방향성 이종 그래프로 표현</li>
+          <li>후보 설비 진입 경로의 차량 밀도와 차단 차량 밀도로 진입 방향별 혼잡 구분</li>
+          <li>MA 보상: 후보 설비 간 작업량 균형, 다음 가공 시작까지 걸린 시간</li>
+          <li>TA 보상: 로트 픽업 대기, 공차 선도착 대기, 차량 점유 시간</li>
+          <li>두 에이전트의 DDQN 기반 공동 학습</li>
+        </ul>
+        <div class="gallery">
+          <a href="../assets/img/oht/thesis-graph.jpg" target="_blank" rel="noopener"><img src="../assets/img/oht/thesis-graph.jpg" alt="팹 상태의 이종 그래프 표현과 노드, 간선 특성" loading="lazy"></a>
+          <a href="../assets/img/oht/thesis-architecture.jpg" target="_blank" rel="noopener"><img src="../assets/img/oht/thesis-architecture.jpg" alt="OHT-GSTNet의 관측 시점과 역할별 가치망 구조" loading="lazy"></a>
         </div>
       </section>
 
       <section class="block reveal">
-        <h3>Research Principles</h3>
-        <ul>
-          <li>가공 중이거나 운송이 확정된 작업은 수정하지 않는 <strong>부분 리스케줄링</strong>만 허용합니다.</li>
-          <li>정책 간 인과 비교를 위해 OHT 배차·경로 등 plant 운영 계층은 모든 정책에서 동일하게 고정합니다.</li>
-          <li>공통 난수(common random numbers)를 사용하고, 모든 seed·설정·입력 체크섬을 기록합니다.</li>
-          <li>처리량은 완료 lot의 cycle time과 함께 보고하고, 일정 변경 비용과 의사결정 시간도 성능 지표와 함께 보고합니다.</li>
-          <li>시뮬레이션 결과를 실제 FAB 검증으로 주장하지 않습니다.</li>
+        <h3>Experiment</h3>
+        <ul class="bullets">
+          <li>설비 100대, 단방향 레일, 네 모서리 입출고장, 로트당 40단계 공정</li>
+          <li>시나리오 4개: OHT 90대 또는 110대, 집중 입고 8개 또는 24개</li>
+          <li>비교 정책 9개, 시험 12회, 시험당 172,800초 운전</li>
+          <li>비교 기준: 가장 먼저 공정이 끝날 설비를 고르는 팹 ECT, 가공 80% 진행 시점 고정 호출</li>
         </ul>
+        <figure class="figure bordered">
+          <img src="../assets/img/oht/fab-layout.png" alt="실험 팹의 설비 배치, 단방향 레일과 로트의 40단계 공정 경로" loading="lazy">
+          <figcaption>실험 팹의 설비 배치와 40단계 공정 경로</figcaption>
+        </figure>
       </section>
 
       <section class="block reveal">
-        <h3>Documentation</h3>
-        <p>연구에 사용하는 시뮬레이션 환경을 설치와 실행, 설정, 구성 요소, 주요 기능, 동작 흐름, Python API, 결과 읽기 순서로 정리한 문서입니다.</p>
+        <h3>Results</h3>
+        <table class="data-table">
+          <thead><tr><th>정책</th><th>가중 납기 지연, 초</th><th>출고 로트</th><th>사이클타임, 초</th></tr></thead>
+          <tbody>
+            <tr><td>팹 ECT + 80% 고정</td><td>5,191.75</td><td>540.33</td><td>34,323.87</td></tr>
+            <tr><td>MA + 80% 고정</td><td>4,759.08</td><td>541.50</td><td>34,011.48</td></tr>
+            <tr class="best"><td>MA + TA</td><td>3,679.91</td><td>545.17</td><td>33,210.04</td></tr>
+          </tbody>
+        </table>
+        <p class="source-note">12개 시험 평균, 신규 로트 기준</p>
+        <div class="metric-grid">
+          <div class="metric-card"><span class="num">29.12%</span><span class="lbl">팹 ECT 80% 대비 가중 납기 지연 감소</span></div>
+          <div class="metric-card"><span class="num">12 / 12</span><span class="lbl">TA 적용 후 가중 납기 지연이 줄어든 시험</span></div>
+          <div class="metric-card"><span class="num">22.68%</span><span class="lbl">TA의 평균 가중 납기 지연 감소, 사이클타임 801.44초 단축</span></div>
+          <div class="metric-card"><span class="num">0.003초 미만</span><span class="lbl">결정 1회당 소요시간, 95백분위</span></div>
+        </div>
+        <ul class="bullets">
+          <li>MA: 80% 고정 호출 조건 12개 시험 중 11개에서 팹 ECT 대비 지연 감소, 평균 8.33%</li>
+          <li>MA와 TA 결합: 팹 ECT 80% 대비 시험당 출고 로트 평균 4.83개 증가</li>
+        </ul>
+        <figure class="figure bordered">
+          <img src="../assets/img/oht/thesis-results.jpg" alt="설비 할당과 호출 방식에 따른 가중 납기 지연, 출고량, 사이클타임 비교" loading="lazy">
+        </figure>
+      </section>
+
+      <section class="block reveal">
+        <h3>Future Work</h3>
+        <ul class="bullets">
+          <li>설비 수와 공정 수가 다른 팹으로의 확장성 확보</li>
+          <li>로트, OHT, 설비 사이 방향 간선 임베딩 기반 그래프 구조 고도화</li>
+          <li>보상 함수 개선, 시나리오와 비교 모델 확대</li>
+        </ul>
         <div class="btn-row">
-          <a class="pill" href="../oht-docs/site/index.html" target="_blank" rel="noopener">SOMOS-2 문서 보기</a>
+          <a class="pill" href="../oht-docs/site/index.html" target="_blank" rel="noopener">SOMOS-2 시뮬레이터 문서</a>
         </div>
       </section>
 

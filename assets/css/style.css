@@ -383,3 +383,29 @@ a.entry:hover { background: var(--surface); }
   .footer { flex-direction: column; align-items: flex-start; padding-top: 96px; }
   .meta-row { gap: 20px 28px; }
 }
+
+/* ---------- Metric cards, result table, photo pairs ---------- */
+.metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; margin-top: 16px; text-align: left; }
+.metric-card { display: grid; gap: 6px; padding: 20px; border: 1px dashed var(--line); border-radius: 10px; background: var(--bg); }
+.metric-card .num { font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.5px; color: var(--text); }
+.metric-card .lbl { font-size: 14px; line-height: 21px; color: var(--muted); }
+.source-note { font-size: 13px; line-height: 20px; color: var(--muted); }
+
+.data-table { width: min(750px, 100%); border-collapse: collapse; font-size: 15px; line-height: 22px; margin-top: 8px; }
+.data-table th, .data-table td { padding: 12px 14px; border-bottom: 1px dashed var(--line); text-align: right; }
+.data-table th:first-child, .data-table td:first-child { text-align: left; }
+.data-table thead th { font-size: 13px; font-weight: 500; color: var(--muted); }
+.data-table tr.best td { font-weight: 500; color: var(--text); background: var(--surface); }
+.data-table td { color: var(--muted); }
+
+.block ul.bullets { list-style: disc; text-align: left; padding-left: 20px; gap: 8px; }
+.photo-pair { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; width: 100%; margin-top: 16px; }
+.photo-pair img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+
+@media (max-width: 767px) {
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric-card .num { font-size: 22px; }
+  .photo-pair { grid-template-columns: 1fr; }
+  .data-table { font-size: 13px; }
+  .data-table th, .data-table td { padding: 10px 6px; }
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>심층강화학습 기반 다중 열병합발전 스케줄링 · 이상준 Portfolio</title>
+  <title>심층강화학습 기반 다중 열병합발전 스케줄링 | 이상준 Portfolio</title>
   <link rel="icon" href="../assets/img/profile.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,22 +39,22 @@
 
       <section class="block reveal">
         <h3>Problem</h3>
-        <p>다중 유닛 열병합발전(MUCHP) 플랜트를 운영하려면 수요 불확실성과 점진적인 설비 노후화 속에서 유닛 기동·정지(Unit Commitment)와 서로 연동된 열·전력 출력 배분(Dispatch)을 결정해야 합니다.</p>
-        <p>기존 Unit Commitment 문제는 수요 충족, 비용 최소화, 설비 수명 보호라는 세 목표를 동시에 달성하지 못하고 단기적인 효율성에 치중해 장기적인 설비 고장을 초래할 수 있습니다. 이 연구는 기동·정지, 출력 배분, 예방정비(PM)를 함께 최적화하는 강화학습 접근법을 제안합니다.</p>
+        <p>다중 유닛 열병합발전(MUCHP) 플랜트를 운영하려면 수요 불확실성과 점진적인 설비 노후화 속에서 유닛 기동 및 정지(Unit Commitment)와 서로 연동된 열 및 전력 출력 배분(Dispatch)을 결정해야 합니다.</p>
+        <p>기존 Unit Commitment 문제는 수요 충족, 비용 최소화, 설비 수명 보호라는 세 목표를 동시에 달성하지 못하고 단기적인 효율성에 치중해 장기적인 설비 고장을 초래할 수 있습니다. 이 연구는 기동 및 정지, 출력 배분, 예방정비(PM)를 함께 최적화하는 강화학습 접근법을 제안합니다.</p>
       </section>
 
       <section class="block reveal">
         <h3>Method</h3>
         <ul>
           <li><strong>PPO 기반 정책</strong> — 계산 부담을 오프라인 학습으로 옮겨, 운영 중에는 준실시간으로 의사결정을 내립니다.</li>
-          <li><strong>1단계: DRL Agent</strong> — 매 시간 유닛별로 정지(OFF)·가동(ON)·예방정비(PM) 중 하나를 선택하고, action masking으로 물리적 제약을 보장합니다.</li>
+          <li><strong>1단계: DRL Agent</strong> — 매 시간 유닛별로 정지(OFF), 가동(ON), 예방정비(PM) 중 하나를 선택하고, action masking으로 물리적 제약을 보장합니다.</li>
           <li><strong>2단계: 비례 휴리스틱 분배</strong> — 가동 중인 모든 유닛에 최소 발전량을 먼저 배정한 뒤, 남은 수요를 각 유닛의 잔여 가용 용량에 비례해 분배합니다. 특정 발전기에만 급격한 과부하(ramping stress)가 걸리는 것을 막습니다.</li>
         </ul>
       </section>
 
       <section class="block reveal">
         <h3>Experiments &amp; Results</h3>
-        <p>국내 지역난방 플랜트의 운영 데이터를 바탕으로 한 시간 단위 5개 유닛 CHP 시스템 모델에서 1년 전체 시뮬레이션으로 평가했습니다. 수요 예측 노이즈, 그리고 유닛 수 축소·확장과 동종·이종 구성 같은 구조 변화에 대한 강건성도 함께 검증했습니다.</p>
+        <p>국내 지역난방 플랜트의 운영 데이터를 바탕으로 한 시간 단위 5개 유닛 CHP 시스템 모델에서 1년 전체 시뮬레이션으로 평가했습니다. 수요 예측 노이즈, 그리고 유닛 수 축소 및 확장과 동종 및 이종 구성 같은 구조 변화에 대한 강건성도 함께 검증했습니다.</p>
         <p>평가한 시나리오 전반에서 세 가지 휴리스틱 기준선 대비 <strong>총 운영비용을 4.69~8.35% 절감</strong>했습니다. 또한 변동성이 큰 계절에는 선제적 기동으로 공급 부족을 줄였고, 생산 부하를 고르게 분산해 설비 상태를 보존했습니다.</p>
       </section>
 

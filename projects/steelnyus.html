@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>철강늬우스 SteelNyus | 이상준 Portfolio</title>
+  <meta name="description" content="생성형 AI 기반 철강 산업 인텔리전스 서비스 철강늬우스의 설계, 구현 및 운영">
+  <link rel="icon" href="../assets/img/profile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav-link" href="../index.html">Projects</a>
+      <a class="nav-link" href="../about.html">About</a>
+      <a class="btn" href="mailto:lsjmc0224@gmail.com">Contact</a>
+    </nav>
+  </div>
+
+  <main class="page">
+    <div class="container">
+      <header class="detail-head">
+        <h1 class="reveal">철강늬우스 SteelNyus</h1>
+        <p class="lede reveal">생성형 AI 기반 철강 산업 인텔리전스 서비스 설계, 구현 및 운영</p>
+        <div class="meta-row reveal">
+          <div class="meta-item"><span class="label">Year</span><span class="value">2026.06 ~</span></div>
+          <div class="meta-item"><span class="label">Role</span><span class="value">PM, 개발 총괄</span></div>
+          <a class="pill" href="https://steelnyus.com" target="_blank" rel="noopener">서비스 바로가기</a>
+          <a class="pill" href="../assets/docs/steelnyus-conference-2026-12.pdf" target="_blank" rel="noopener">학회 발표자료 PDF</a>
+        </div>
+      </header>
+
+      <section class="block reveal">
+        <h3>Overview</h3>
+        <ul class="bullets">
+          <li>글로벌 철강 뉴스, 금속 가격, 기업 공시, 주간 보고서를 하나로 묶은 철강 산업 인텔리전스 서비스</li>
+          <li>수집, 한국어 번역, 요약, 분석 페이지 생성, 보고서 발행까지 생성형 AI 기반 자동화</li>
+          <li>2026년 11월 네이버 클라우드 운영 서버 이전, steelnyus.com 및 철강늬우스.com 공개 운영</li>
+          <li>2026 한국디지털산업학회 추계학술대회 발표</li>
+        </ul>
+        <figure class="figure bordered">
+          <img src="../assets/img/steelnyus/home.jpg" alt="철강늬우스 홈 화면. 철강 인사이트, 글로벌 주요 뉴스, 시장 및 이슈 브리핑이 보인다." loading="lazy">
+          <figcaption>철강늬우스 홈 화면, 2026-12-18</figcaption>
+        </figure>
+      </section>
+
+      <section class="block reveal">
+        <h3>Service Status</h3>
+        <div class="metric-grid">
+          <div class="metric-card"><span class="num">35개국 1,750건</span><span class="lbl">최근 30일 분석 뉴스</span></div>
+          <div class="metric-card"><span class="num">3,537건</span><span class="lbl">공개 뉴스, 같은 사건 기사 묶음 기준</span></div>
+          <div class="metric-card"><span class="num">40편</span><span class="lbl">철강 인사이트</span></div>
+          <div class="metric-card"><span class="num">8편</span><span class="lbl">분석 보고서</span></div>
+        </div>
+        <p class="source-note">기준: 2026-12-18 steelnyus.com 공개 화면 및 공개 API</p>
+      </section>
+
+      <section class="block reveal">
+        <h3>Features</h3>
+        <ul class="bullets">
+          <li><strong>글로벌 뉴스</strong>: 분석형, 다중 매체 통합형, 이슈 흐름형 뉴스 세부 페이지</li>
+          <li><strong>금속 가격 분석</strong>: 가격 추이 차트와 가격 변동 시점의 관련 뉴스 연결</li>
+          <li><strong>공시 및 기업 뉴스</strong>: 제강사별 뉴스와 OpenDART 전자공시 통합 페이지</li>
+          <li><strong>주간 이슈 보고서</strong>: 한 주 주요 이슈를 요약한 PDF 분석 보고서 자동 발행</li>
+          <li><strong>철강 인사이트 및 뉴스레터</strong>: 가격 변동과 이슈 분석 글, 가격 및 뉴스 일간 메일</li>
+        </ul>
+      </section>
+
+      <section class="block reveal">
+        <h3>Data Flow</h3>
+        <p>수집, 처리 및 구조화, 생성, 품질 관리, 서비스 제공 단계의 데이터 처리 흐름</p>
+        <figure class="figure bordered">
+          <img src="../assets/img/steelnyus/service-flow.png" alt="철강늬우스 서비스 흐름도. 외부 자료 수집, 처리 및 구조화, 데이터베이스, 생성, 품질 관리, 서비스 단계와 OpenAI 생성형 AI 연결" loading="lazy">
+        </figure>
+      </section>
+
+      <section class="block reveal">
+        <h3>Architecture</h3>
+        <p>네이버 클라우드 서버 1대와 Cloud DB 기반 운영, GitHub Actions 기반 자동 테스트 및 배포</p>
+        <figure class="figure bordered">
+          <img src="../assets/img/steelnyus/architecture.png" alt="철강늬우스 배포 아키텍처. GitHub Actions, 네이버 클라우드 VPC, 웹 서버 Docker 컨테이너, Cloud DB, 외부 서비스 연결" loading="lazy">
+        </figure>
+        <p class="note">React 19, Django 5.2, PostgreSQL 17, Docker, Naver Cloud, GitHub Actions, OpenAI API</p>
+      </section>
+
+      <section class="block reveal">
+        <h3>My Role</h3>
+        <ul class="bullets">
+          <li><strong>PM 및 개발 총괄</strong>: 글로벌 뉴스, 제강사 정보, 보고서, 검색, 운영 기능 담당</li>
+          <li><strong>AI 에이전트 협업 환경 설계</strong>: 개발 비전공 팀원을 위한 AGENTS.md 작업 규칙, 기능별 담당자 및 검토자 지정, PR 템플릿의 아키텍처 영향 및 Senior Gate 항목</li>
+          <li><strong>운영 이전</strong>: 네이버 클라우드 서버 구축, GitHub Actions 배포, 도메인 연결</li>
+          <li><strong>개발 실적</strong>: 본인 PR 170건, 팀원 PR 20건 머지, 2026-12-18 기준</li>
+        </ul>
+      </section>
+
+      <section class="block reveal">
+        <h3>Conference</h3>
+        <p><strong>생성형 AI 기반 산업 인텔리전스 서비스 프레임워크의 설계 및 구현: 철강 도메인 서비스 구축 사례</strong></p>
+        <p>이상준, 배지우, 김관호<br>2026 한국디지털산업학회 추계학술대회, 2026.12.12, 숙명여자대학교 명신관</p>
+        <div class="photo-pair">
+          <img src="../assets/img/steelnyus/conference-talk.jpg" alt="학회 발표 장면. 이상준이 발표 표지 슬라이드 앞에서 발표하고 있다." loading="lazy">
+          <img src="../assets/img/steelnyus/conference-banner.jpg" alt="2026 한국디지털산업학회 추계학술대회 현수막 앞의 이상준" loading="lazy">
+        </div>
+        <div class="btn-row">
+          <a class="pill" href="../assets/docs/steelnyus-conference-2026-12.pdf" target="_blank" rel="noopener">발표자료 PDF</a>
+          <a class="pill" href="https://steelnyus.com" target="_blank" rel="noopener">steelnyus.com</a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>© 이상준 - 2026</p>
+        <nav aria-label="하단 메뉴">
+          <a href="../index.html">Projects</a>
+          <a href="../about.html">About</a>
+        </nav>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
